@@ -222,10 +222,12 @@ function fit(animate) {
   const fpx = (H / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const R = W < 900 ? RADIUS * 0.93 : RADIUS;
   const fitPx = Math.min(r.w * 0.5, r.h * 0.56) * 0.98;
-  const dist = (fpx * R) / fitPx;
+  // open zoomed in on the action (room edges may crop); pinch / scroll out still shows the whole room
+  const ZOOM = innerHeight < 520 && innerWidth > innerHeight ? 1.15 : sideLayout() ? 1.5 : 1.45;
+  const dist = (fpx * R) / (fitPx * ZOOM);
   const ox = W / 2 - cx, oy = H / 2 - cy;
-  controls.minDistance = dist * 0.5;
-  controls.maxDistance = dist * 1.25;
+  controls.minDistance = dist * 0.55;
+  controls.maxDistance = dist * 1.75;
   const cur = camera.position.distanceTo(controls.target);
   const k = dist / (camPlaced ? (baseDist || cur) : cur);
   baseDist = dist;
