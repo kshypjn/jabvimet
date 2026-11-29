@@ -1,0 +1,31 @@
+import puppeteer from 'puppeteer-core';
+const url = 'http://localhost:5173/';
+const browser = await puppeteer.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', headless: 'new', args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const errs = [];
+page.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+await page.goto(url + '?shot', { waitUntil: 'networkidle0' });
+await page.waitForFunction('window.__ready === true');
+await page.tap('#open');
+await new Promise((r) => setTimeout(r, 3200));
+await page.screenshot({ path: 'shots/flow-1-opened.jpg', quality: 80 });
+const sw = async (x0, x1) => { await page.touchscreen.touchStart(x0, 360); for (let k = 1; k <= 6; k++) { await page.touchscreen.touchMove(x0 + (x1 - x0) * k / 6, 362); await new Promise((r) => setTimeout(r, 16)); } await page.touchscreen.touchEnd(); };
+await sw(320, 90);
+await new Promise((r) => setTimeout(r, 1600));
+console.log('after swipe left, current =', await page.evaluate('window.__cur()'));
+await page.screenshot({ path: 'shots/flow-2-swiped.jpg', quality: 80 });
+for (let i = 0; i < 9; i++) {
+  await page.evaluate(`window.__goto(${i})`); await new Promise((r) => setTimeout(r, 1500));
+  await page.evaluate('window.__hot()'); await new Promise((r) => setTimeout(r, 700));
+}
+await page.screenshot({ path: 'shots/flow-3-tapped.jpg', quality: 80 });
+await page.evaluate('window.__goto(4)'); await new Promise((r) => setTimeout(r, 1500));
+await page.tap('[data-dress]'); await new Promise((r) => setTimeout(r, 900));
+await page.screenshot({ path: 'shots/flow-4-dress.jpg', quality: 80 });
+await page.tap('#dress .close'); await new Promise((r) => setTimeout(r, 500));
+await page.tap('#sched-btn'); await new Promise((r) => setTimeout(r, 900));
+await page.screenshot({ path: 'shots/flow-5-schedule.jpg', quality: 80 });
+console.log(errs.join('\n') || 'no errors');
+await browser.close();
