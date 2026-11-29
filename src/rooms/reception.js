@@ -150,7 +150,7 @@ export default function build(api) {
     g.strokeStyle = '#C9A65A'; g.lineWidth = 3; g.strokeRect(24, 24, w - 48, h - 48);
     g.fillStyle = '#F6EBD6'; g.textAlign = 'center';
     g.font = '600 26px "Cormorant Garamond"'; g.fillText('WELCOME TO THE', w / 2, 150);
-    g.font = '104px "Pinyon Script"'; g.fillText('Reception', w / 2, 270);
+    g.font = '600 72px Cinzel'; g.fillText('RECEPTION', w / 2, 270);
     g.font = '600 24px "Cormorant Garamond"'; g.fillText('OF', w / 2, 340);
     g.font = '78px "Pinyon Script"'; g.fillText('Jash & Vitika', w / 2, 440);
     g.font = 'italic 500 26px "Cormorant Garamond"'; g.fillText('18th January 2027 · 6:30 P.M.', w / 2, 560);

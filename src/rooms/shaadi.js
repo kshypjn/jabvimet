@@ -48,9 +48,9 @@ function flowerRing(parent, y, r, { n = 30, colors = ROSES } = {}) {
 }
 function lotus(items, pads, x, y, z, s = 1) {
   const rot = rnd() * 6;
-  for (let i = 0; i < 8; i++) { const a = rot + (i / 8) * Math.PI * 2; items.push({ p: [x + Math.cos(a) * 0.12 * s, y + 0.05 * s, z + Math.sin(a) * 0.12 * s], r: [0, -a, 0.95], s: [0.05 * s, 0.13 * s, 0.035 * s], c: '#F2A9C2' }); }
-  for (let i = 0; i < 5; i++) { const a = rot + 0.3 + (i / 5) * Math.PI * 2; items.push({ p: [x + Math.cos(a) * 0.06 * s, y + 0.09 * s, z + Math.sin(a) * 0.06 * s], r: [0, -a, 0.45], s: [0.04 * s, 0.11 * s, 0.03 * s], c: '#F8D2DE' }); }
-  items.push({ p: [x, y + 0.1 * s, z], s: 0.035 * s, c: '#F3C64B' });
+  for (let i = 0; i < 8; i++) { const a = rot + (i / 8) * Math.PI * 2; items.push({ p: [x + Math.cos(a) * 0.13 * s, y + 0.085 * s, z + Math.sin(a) * 0.13 * s], r: [0, -a, -0.85], s: [0.05 * s, 0.13 * s, 0.035 * s], c: '#F2A9C2' }); }
+  for (let i = 0; i < 5; i++) { const a = rot + 0.3 + (i / 5) * Math.PI * 2; items.push({ p: [x + Math.cos(a) * 0.06 * s, y + 0.11 * s, z + Math.sin(a) * 0.06 * s], r: [0, -a, -0.35], s: [0.04 * s, 0.11 * s, 0.03 * s], c: '#F8D2DE' }); }
+  items.push({ p: [x, y + 0.13 * s, z], s: 0.035 * s, c: '#F3C64B' });
   pads.push({ p: [x + 0.12 * s, y - 0.005, z - 0.08 * s], r: [0, rot, 0], s: [0.3 * s, 0.01, 0.3 * s], c: '#7DAE6A' });
 }
 

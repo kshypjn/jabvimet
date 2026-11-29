@@ -15,9 +15,10 @@ export function boardTex(title, title2, sub, accent) {
     }
     g.textAlign = 'center'; g.fillStyle = '#8C6E68';
     g.font = '600 26px "Cormorant Garamond"'; g.fillText('WELCOME TO THE', w / 2, 150);
-    g.fillStyle = accent; g.font = `${title2 ? 82 : 96}px "Pinyon Script"`;
-    g.fillText(title, w / 2, title2 ? 260 : 290);
-    if (title2) g.fillText(title2, w / 2, 350);
+    g.fillStyle = accent;
+    const fit = (txt, size) => { let z = size; do { g.font = `600 ${z}px Cinzel`; z -= 2; } while (g.measureText(txt).width > w - 90 && z > 20); };
+    fit(title, 64); g.fillText(title, w / 2, title2 ? 260 : 290);
+    if (title2) { fit(title2, 64); g.fillText(title2, w / 2, 350); }
     g.fillStyle = '#8C6E68'; g.font = '600 24px "Cormorant Garamond"'; g.fillText('OF', w / 2, title2 ? 420 : 390);
     g.fillStyle = accent; g.font = '80px "Pinyon Script"'; g.fillText('Jash & Vitika', w / 2, title2 ? 510 : 490);
     g.fillStyle = '#8C6E68'; g.font = 'italic 500 26px "Cormorant Garamond"'; g.fillText(sub, w / 2, h - 100);

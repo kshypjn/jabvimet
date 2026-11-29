@@ -471,7 +471,7 @@ $('#dots').innerHTML = EVENTS.map(() => '<i></i>').join('');
 
 // ---------------- boot ----------------
 async function boot() {
-  await Promise.race([Promise.all([document.fonts.load('40px "Pinyon Script"'), document.fonts.load('20px "Cormorant Garamond"')]), new Promise((r) => setTimeout(r, 2500))]);
+  await Promise.race([Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('40px "Pinyon Script"'), document.fonts.load('italic 600 40px "Cormorant Garamond"'), document.fonts.load('20px "EB Garamond"')]), new Promise((r) => setTimeout(r, 2500))]);
   chips();
   resize();
   const hashI = EVENTS.findIndex((e) => '#' + e.id === location.hash);

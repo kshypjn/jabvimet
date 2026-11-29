@@ -24,7 +24,7 @@ function signTex(l1, l2) {
     g.fillStyle = '#FFF6EC'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#C9708A'; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20);
     for (const [x, y] of [[26, 26], [w - 26, 26], [26, h - 26], [w - 26, h - 26]]) { g.fillStyle = '#E98AA6'; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); g.fillStyle = '#9CC488'; g.beginPath(); g.ellipse(x + 12, y, 8, 4, 0, 0, 7); g.fill(); }
-    g.fillStyle = '#5B2A2F'; g.textAlign = 'center'; g.font = '64px "Pinyon Script"';
+    g.fillStyle = '#5B2A2F'; g.textAlign = 'center'; g.font = '600 46px Cinzel';
     g.fillText(l1, w / 2, l2 ? 88 : 120); if (l2) g.fillText(l2, w / 2, 160);
   });
 }

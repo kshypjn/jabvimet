@@ -99,7 +99,7 @@ export default function build(api) {
     g.strokeStyle = ev.accent; g.globalAlpha = 0.5; g.lineWidth = 3; g.strokeRect(20, 20, w - 40, h - 40); g.globalAlpha = 1;
     for (const [x, y] of [[44, 44], [w - 44, 44], [44, h - 44], [w - 44, h - 44]]) for (let i = 0; i < 6; i++) { g.fillStyle = ['#E9A3B5', '#F4CCD4', '#9CC488'][i % 3]; g.beginPath(); g.arc(x + Math.cos(i) * 12, y + Math.sin(i) * 12, 9, 0, 7); g.fill(); }
     g.textAlign = 'center'; g.fillStyle = ev.accent;
-    g.font = '84px "Pinyon Script"'; g.fillText('Hoping to', w / 2, 170); g.fillText('see you at', w / 2, 260); g.fillText('the wedding!', w / 2, 350);
+    g.font = 'italic 600 74px "Cormorant Garamond"'; g.fillText('Hoping to', w / 2, 170); g.fillText('see you at', w / 2, 260); g.fillText('the wedding!', w / 2, 350);
     g.fillStyle = '#8C6E68'; g.font = '600 24px "Cormorant Garamond"'; g.fillText('WITH LOVE', w / 2, 440);
     g.fillStyle = ev.accent; g.font = '70px "Pinyon Script"'; g.fillText('Jash & Vitika', w / 2, 520);
   });
