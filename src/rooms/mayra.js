@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { C, mat, brass, gold, box, cyl, torus, cone, lathe, tube, group, mesh, canvasTex, instanced, flowerCluster, flowerMat, pottedBush, swag, strand, diya, tallLamp, welcomeBoard, rr, rnd, pick } from '../lib.js';
 import { buildShell, wallTex, floorTex, decal, archPanel, S } from '../base.js';
-import { boardTex, jaaliTex, rangoliTex, fairyLights, cushion } from './common.js';
+import { boardTex, jaaliTex, rangoliTex, fairyLights, cushion, boldText } from './common.js';
 
 const D = Math.PI / 4;
 const ROSES = ['#F4A3BC', '#F7C6D3', '#FFF6F0', '#FFFFFF', '#E98AA6'];
@@ -94,7 +94,7 @@ export default function build(api) {
   mesh(new THREE.ExtrudeGeometry(cuspedArch(AW, AH), { depth: 0.1, bevelEnabled: false, curveSegments: 12 }), mat('#FFF8F0', { rough: 0.8 }), bd, { p: [0, 0, 0.02] });
   const title = canvasTex(1024, 512, (g, w) => {
     g.textAlign = 'center'; g.fillStyle = '#8E2F4C';
-    g.font = '600 130px Cinzel'; g.fillText('MAMA KA', w / 2, 200); g.fillText('PYAAR', w / 2, 360);
+    g.font = '700 140px Cinzel'; boldText(g, 'MAMA KA', w / 2, 200, '#8E2F4C', 5); boldText(g, 'PYAAR', w / 2, 365, '#8E2F4C', 5);
     g.strokeStyle = '#D9A752'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2 - 170, 450); g.lineTo(w / 2 - 40, 450); g.moveTo(w / 2 + 40, 450); g.lineTo(w / 2 + 170, 450); g.stroke();
     g.fillStyle = '#E98AA6'; for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(w / 2 + Math.cos(i) * 18, 450 + Math.sin(i) * 12, 12, 7, i, 0, 7); g.fill(); }
   });

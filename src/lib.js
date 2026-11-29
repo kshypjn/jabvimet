@@ -336,7 +336,7 @@ export function petalScatter(parent, { area = [-5, 5, -5, 5], n = 120, colors = 
 
 // Easel welcome board
 export function welcomeBoard(parent, p, ry, tex, { s = 1 } = {}) {
-  const g = group(parent, { p, r: [0, ry, 0], s });
+  const g = group(parent, { p, r: [0, ry, 0], s: s * 1.2 });
   const w = mat(C.wood);
   box(0.06, 2.3, 0.06, w, g, { p: [-0.5, 1.1, 0.1], r: [-0.12, 0, 0.08] });
   box(0.06, 2.3, 0.06, w, g, { p: [0.5, 1.1, 0.1], r: [-0.12, 0, -0.08] });

@@ -386,7 +386,6 @@ function renderCard(i, dir) {
     <div class="addr">${e.sub ? `<b>${e.sub}</b> · ` : ''}${e.address}</div>
     <div class="actions">
       <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.maps)}">${ICON.pin}Directions</a>
-      <button class="btn" data-cal="${i}">${ICON.cal}Save the date</button>
       ${e.dress ? `<button class="btn" data-dress="${i}">${ICON.dress}Dress code</button>` : ''}
     </div>
     ${e.note ? `<div class="note">${e.note}</div>` : ''}
@@ -410,29 +409,11 @@ const ICON = {
   dress: '<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 4 4 13H6l4-13z"/><path d="M10 7h4"/></svg>',
 };
 
-function calendar(i) {
-  const e = EVENTS[i];
-  const s = new Date(e.start), en = new Date(s.getTime() + e.hours * 3600e3);
-  const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const title = `${e.name}${e.name2 ? ' ' + e.name2 : ''} · ${COUPLE.a} & ${COUPLE.b}`;
-  const loc = `${e.venue}${e.sub ? ' (' + e.sub + ')' : ''}, ${e.address}`;
-  const details = e.lines.join(' | ');
-  const iOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
-  if (iOS) {
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JV//Invite//EN', 'BEGIN:VEVENT', `UID:${e.id}-jv-2027`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(s)}`, `DTEND:${fmt(en)}`, `SUMMARY:${title}`, `LOCATION:${loc.replace(/,/g, '\\,')}`, `DESCRIPTION:${details}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    a.download = `${e.id}.ics`; a.click();
-  } else {
-    window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(s)}/${fmt(en)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(loc)}&ctz=Asia/Kolkata`, '_blank');
-  }
-}
 function openSheet(id, html) {
   const m = $(id); if (html) m.querySelector('.sheet-body').innerHTML = html;
   m.classList.add('open');
 }
 document.addEventListener('click', (ev) => {
-  const c = ev.target.closest('[data-cal]'); if (c) calendar(+c.dataset.cal);
   const d = ev.target.closest('[data-dress]');
   if (d) {
     const e = EVENTS[+d.dataset.dress];

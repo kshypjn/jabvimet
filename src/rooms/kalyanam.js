@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { C, mat, brass, gold, box, cyl, sphere, torus, cone, lathe, tube, group, mesh, canvasTex, instanced, flowerCluster, flowerMat, bananaPlant, swag, strand, tallLamp, welcomeBoard, rr, rnd, pick } from '../lib.js';
 import { buildShell, wallTex, floorTex, decal, archPanel, S } from '../base.js';
-import { boardTex, jaaliTex, rangoliTex, fairyLights, cushion } from './common.js';
+import { boardTex, jaaliTex, rangoliTex, fairyLights, cushion, boldText, fitFont } from './common.js';
 
 const D = Math.PI / 4;
 const blob = new THREE.IcosahedronGeometry(1, 1);
@@ -20,12 +20,13 @@ function caneTex() {
   }, { repeat: [2, 1] });
 }
 function signTex(l1, l2) {
-  return canvasTex(512, 200, (g, w, h) => {
+  return canvasTex(1024, 400, (g, w, h) => {
     g.fillStyle = '#FFF6EC'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#C9708A'; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20);
-    for (const [x, y] of [[26, 26], [w - 26, 26], [26, h - 26], [w - 26, h - 26]]) { g.fillStyle = '#E98AA6'; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); g.fillStyle = '#9CC488'; g.beginPath(); g.ellipse(x + 12, y, 8, 4, 0, 0, 7); g.fill(); }
-    g.fillStyle = '#5B2A2F'; g.textAlign = 'center'; g.font = '600 46px Cinzel';
-    g.fillText(l1, w / 2, l2 ? 88 : 120); if (l2) g.fillText(l2, w / 2, 160);
+    g.strokeStyle = '#C9708A'; g.lineWidth = 12; g.strokeRect(18, 18, w - 36, h - 36);
+    for (const [x, y] of [[52, 52], [w - 52, 52], [52, h - 52], [w - 52, h - 52]]) { g.fillStyle = '#E98AA6'; g.beginPath(); g.arc(x, y, 20, 0, 7); g.fill(); }
+    g.textAlign = 'center';
+    fitFont(g, l1, w - 150, 104, (z) => `700 ${z}px Cinzel`); boldText(g, l1, w / 2, l2 ? 185 : 235, '#4A2228', 3);
+    if (l2) { fitFont(g, l2, w - 150, 104, (z) => `700 ${z}px Cinzel`); boldText(g, l2, w / 2, 320, '#4A2228', 3); }
   });
 }
 function stall(parent, p, ry, l1, l2) {

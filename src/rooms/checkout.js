@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { C, mat, brass, gold, box, cyl, sphere, torus, cone, lathe, tube, group, mesh, canvasTex, instanced, flowerCluster, flowerMat, pottedBush, swag, strand, toran, petalScatter, glow, rr, rnd, pick } from '../lib.js';
 import { buildShell, wallTex, floorTex, decal, archPanel, S } from '../base.js';
-import { lantern } from './common.js';
+import { lantern, boldText, fitFont } from './common.js';
 
 const D = Math.PI / 4;
 const ROSES = ['#F4A3BC', '#F7C6D3', '#FFF6F0', '#FFFFFF', '#E98AA6'];
@@ -94,14 +94,14 @@ export default function build(api) {
   const easel = mat('#C9A65A', { metal: 0.6, rough: 0.35 });
   box(0.06, 2.5, 0.06, easel, fb, { p: [-0.65, 1.2, 0.1], r: [-0.12, 0, 0.06] }); box(0.06, 2.5, 0.06, easel, fb, { p: [0.65, 1.2, 0.1], r: [-0.12, 0, -0.06] }); box(0.06, 2.4, 0.06, easel, fb, { p: [0, 1.15, -0.4], r: [0.25, 0, 0] });
   const board = box(1.6, 1.9, 0.06, gold(), fb, { p: [0, 1.65, 0.16], r: [-0.12, 0, 0] });
-  const tex = canvasTex(512, 610, (g, w, h) => {
+  const tex = canvasTex(1024, 1220, (g, w, h) => {
     g.fillStyle = '#FFFBF1'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = ev.accent; g.globalAlpha = 0.5; g.lineWidth = 3; g.strokeRect(20, 20, w - 40, h - 40); g.globalAlpha = 1;
-    for (const [x, y] of [[44, 44], [w - 44, 44], [44, h - 44], [w - 44, h - 44]]) for (let i = 0; i < 6; i++) { g.fillStyle = ['#E9A3B5', '#F4CCD4', '#9CC488'][i % 3]; g.beginPath(); g.arc(x + Math.cos(i) * 12, y + Math.sin(i) * 12, 9, 0, 7); g.fill(); }
-    g.textAlign = 'center'; g.fillStyle = ev.accent;
-    g.font = 'italic 600 74px "Cormorant Garamond"'; g.fillText('Hoping to', w / 2, 170); g.fillText('see you at', w / 2, 260); g.fillText('the wedding!', w / 2, 350);
-    g.fillStyle = '#8C6E68'; g.font = '600 24px "Cormorant Garamond"'; g.fillText('WITH LOVE', w / 2, 440);
-    g.fillStyle = ev.accent; g.font = '70px "Pinyon Script"'; g.fillText('Jash & Vitika', w / 2, 520);
+    g.strokeStyle = ev.accent; g.lineWidth = 10; g.strokeRect(36, 36, w - 72, h - 72);
+    for (const [x, y] of [[80, 80], [w - 80, 80], [80, h - 80], [w - 80, h - 80]]) for (let i = 0; i < 6; i++) { g.fillStyle = ['#E9A3B5', '#F4CCD4', '#9CC488'][i % 3]; g.beginPath(); g.arc(x + Math.cos(i) * 24, y + Math.sin(i) * 24, 18, 0, 7); g.fill(); }
+    g.textAlign = 'center';
+    for (const [t, y] of [['Hoping to', 300], ['see you at', 470], ['the wedding!', 640]]) { fitFont(g, t, w - 170, 150, (z) => `italic 700 ${z}px "Cormorant Garamond"`); boldText(g, t, w / 2, y, ev.accent, 3); }
+    g.font = '700 46px Cinzel'; boldText(g, 'WITH LOVE', w / 2, 800, '#6E4F49', 2);
+    fitFont(g, 'Jash & Vitika', w - 160, 170, (z) => `${z}px "Pinyon Script"`); boldText(g, 'Jash & Vitika', w / 2, 1010, ev.accent, 3);
   });
   mesh(new THREE.PlaneGeometry(1.5, 1.8), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), board, { p: [0, 0, 0.035], cast: false });
   flowerCluster(fb, [-0.7, 2.6, 0.2], { r: 0.3, n: 26, colors: ROSES, size: [0.05, 0.08], leaves: 10 });

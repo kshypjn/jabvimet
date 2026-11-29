@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { C, mat, brass, gold, box, cyl, sphere, torus, cone, lathe, tube, group, mesh, canvasTex, instanced, flowerCluster, flowerMat, leafSpray, flame, glow, rr, rnd, pick } from '../lib.js';
 import { buildShell, wallTex, floorTex, S } from '../base.js';
-import { lantern, sofa } from './common.js';
+import { lantern, sofa, boldText, fitFont } from './common.js';
 
 const D = Math.PI / 4;
 const blob = new THREE.IcosahedronGeometry(1, 1);
@@ -145,15 +145,15 @@ export default function build(api) {
   const easel = mat('#C9A65A', { metal: 0.6, rough: 0.35 });
   box(0.06, 2.3, 0.06, easel, cb, { p: [-0.55, 1.1, 0.1], r: [-0.12, 0, 0.06] }); box(0.06, 2.3, 0.06, easel, cb, { p: [0.55, 1.1, 0.1], r: [-0.12, 0, -0.06] }); box(0.06, 2.2, 0.06, easel, cb, { p: [0, 1.05, -0.35], r: [0.25, 0, 0] });
   const board = box(1.3, 1.7, 0.06, gold(), cb, { p: [0, 1.5, 0.16], r: [-0.12, 0, 0] });
-  const chalk = canvasTex(512, 680, (g, w, h) => {
+  const chalk = canvasTex(1024, 1360, (g, w, h) => {
     g.fillStyle = '#23201F'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#C9A65A'; g.lineWidth = 3; g.strokeRect(24, 24, w - 48, h - 48);
-    g.fillStyle = '#F6EBD6'; g.textAlign = 'center';
-    g.font = '600 26px "Cormorant Garamond"'; g.fillText('WELCOME TO THE', w / 2, 150);
-    g.font = '600 72px Cinzel'; g.fillText('RECEPTION', w / 2, 270);
-    g.font = '600 24px "Cormorant Garamond"'; g.fillText('OF', w / 2, 340);
-    g.font = '78px "Pinyon Script"'; g.fillText('Jash & Vitika', w / 2, 440);
-    g.font = 'italic 500 26px "Cormorant Garamond"'; g.fillText('18th January 2027 · 6:30 P.M.', w / 2, 560);
+    g.strokeStyle = '#C9A65A'; g.lineWidth = 8; g.strokeRect(44, 44, w - 88, h - 88);
+    g.textAlign = 'center';
+    g.font = '700 50px Cinzel'; boldText(g, 'WELCOME TO THE', w / 2, 290, '#E9DCC4', 2);
+    fitFont(g, 'RECEPTION', w - 160, 150, (z) => `700 ${z}px Cinzel`); boldText(g, 'RECEPTION', w / 2, 500, '#F6EBD6', 4);
+    g.strokeStyle = '#C9A65A'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 170, 600); g.lineTo(w / 2 + 170, 600); g.stroke();
+    fitFont(g, 'Jash & Vitika', w - 160, 180, (z) => `${z}px "Pinyon Script"`); boldText(g, 'Jash & Vitika', w / 2, 820, '#F6EBD6', 3);
+    fitFont(g, '18th January 2027 · 6:30 P.M.', w - 160, 56, (z) => `italic 700 ${z}px "Cormorant Garamond"`); boldText(g, '18th January 2027 · 6:30 P.M.', w / 2, 1120, '#E9DCC4', 1.5);
   });
   mesh(new THREE.PlaneGeometry(1.2, 1.6), new THREE.MeshStandardMaterial({ map: chalk, roughness: 0.95 }), board, { p: [0, 0, 0.035], cast: false });
   flowerCluster(cb, [0.3, 0.25, 0.6], { r: 0.45, n: 36, colors: CREAMS, size: [0.07, 0.1], dome: 0.4, leaves: 18 });

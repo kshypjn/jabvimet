@@ -4,24 +4,34 @@ import { C, mat, brass, gold, box, cyl, sphere, torus, cone, lathe, tube, group,
 import { shade } from '../base.js';
 
 // ---------- textures ----------
+// Bold text: fill + matching stroke so it stays legible when the board is small on a phone.
+export function boldText(g, txt, x, y, color, weight = 3) {
+  g.fillStyle = color; g.strokeStyle = color; g.lineWidth = weight; g.lineJoin = 'round';
+  g.strokeText(txt, x, y); g.fillText(txt, x, y);
+}
+export function fitFont(g, txt, maxW, size, font) {
+  let z = size; do { g.font = font(z); z -= 2; } while (g.measureText(txt).width > maxW && z > 20);
+}
+
+// Welcome easel board (1024x1400 for a crisp texture). Big, heavy type; few lines.
 export function boardTex(title, title2, sub, accent) {
-  return canvasTex(512, 700, (g, w, h) => {
+  return canvasTex(1024, 1400, (g, w, h) => {
     g.fillStyle = '#FFFBF1'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = accent; g.globalAlpha = 0.55; g.lineWidth = 3; g.strokeRect(22, 22, w - 44, h - 44);
-    g.globalAlpha = 0.3; g.lineWidth = 1.5; g.strokeRect(34, 34, w - 68, h - 68); g.globalAlpha = 1;
-    // corner florals
-    for (const [x, y] of [[40, 40], [w - 40, 40], [40, h - 40], [w - 40, h - 40]]) {
-      for (let i = 0; i < 6; i++) { g.fillStyle = ['#E9A3B5', '#F4CCD4', '#9CC488'][i % 3]; g.beginPath(); g.arc(x + Math.cos(i) * 12, y + Math.sin(i) * 12, 9, 0, 7); g.fill(); }
+    g.strokeStyle = accent; g.lineWidth = 10; g.strokeRect(36, 36, w - 72, h - 72);
+    g.globalAlpha = 0.45; g.lineWidth = 4; g.strokeRect(62, 62, w - 124, h - 124); g.globalAlpha = 1;
+    for (const [x, y] of [[74, 74], [w - 74, 74], [74, h - 74], [w - 74, h - 74]]) {
+      for (let i = 0; i < 6; i++) { g.fillStyle = ['#E9A3B5', '#F4CCD4', '#9CC488'][i % 3]; g.beginPath(); g.arc(x + Math.cos(i) * 24, y + Math.sin(i) * 24, 18, 0, 7); g.fill(); }
     }
-    g.textAlign = 'center'; g.fillStyle = '#8C6E68';
-    g.font = '600 26px "Cormorant Garamond"'; g.fillText('WELCOME TO THE', w / 2, 150);
-    g.fillStyle = accent;
-    const fit = (txt, size) => { let z = size; do { g.font = `600 ${z}px Cinzel`; z -= 2; } while (g.measureText(txt).width > w - 90 && z > 20); };
-    fit(title, 64); g.fillText(title, w / 2, title2 ? 260 : 290);
-    if (title2) { fit(title2, 64); g.fillText(title2, w / 2, 350); }
-    g.fillStyle = '#8C6E68'; g.font = '600 24px "Cormorant Garamond"'; g.fillText('OF', w / 2, title2 ? 420 : 390);
-    g.fillStyle = accent; g.font = '80px "Pinyon Script"'; g.fillText('Jash & Vitika', w / 2, title2 ? 510 : 490);
-    g.fillStyle = '#8C6E68'; g.font = 'italic 500 26px "Cormorant Garamond"'; g.fillText(sub, w / 2, h - 100);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = '700 52px Cinzel'; boldText(g, 'WELCOME TO THE', w / 2, 250, '#6E4F49', 2);
+    const tY = title2 ? 470 : 540;
+    fitFont(g, title, w - 170, 150, (z) => `700 ${z}px Cinzel`); boldText(g, title, w / 2, tY, accent, 4);
+    if (title2) { fitFont(g, title2, w - 170, 150, (z) => `700 ${z}px Cinzel`); boldText(g, title2, w / 2, tY + 150, accent, 4); }
+    const dY = title2 ? 730 : 680;
+    g.strokeStyle = '#C59A45'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 180, dY); g.lineTo(w / 2 - 40, dY); g.moveTo(w / 2 + 40, dY); g.lineTo(w / 2 + 180, dY); g.stroke();
+    g.fillStyle = '#C59A45'; g.beginPath(); g.arc(w / 2, dY, 12, 0, 7); g.fill();
+    fitFont(g, 'Jash & Vitika', w - 160, 190, (z) => `${z}px "Pinyon Script"`); boldText(g, 'Jash & Vitika', w / 2, title2 ? 940 : 900, accent, 3);
+    fitFont(g, sub, w - 170, 54, (z) => `italic 700 ${z}px "Cormorant Garamond"`); boldText(g, sub, w / 2, h - 190, '#5B3A3F', 1.5);
   });
 }
 
